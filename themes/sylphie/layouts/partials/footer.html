@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span>&copy; {{ now.Format "2006" }} {{ .Site.Title }}</span>
+      {{ if .Site.Params.showCopyright }}
+      <span class="footer-sep">·</span>
+      <span>Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
+      {{ end }}
+    </div>
+    <div class="footer-right">
+      {{ range .Site.Params.social }}
+      <a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}" class="social-link">{{ .name }}</a>
+      {{ end }}
+      <a href="{{ "index.xml" | relURL }}" class="rss-link" title="RSS 订阅">RSS</a>
+    </div>
+  </div>
+</footer>

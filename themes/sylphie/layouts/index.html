@@ -1,0 +1,47 @@
+{{ define "main" }}
+<div class="home-page">
+  <!-- 英雄区域 -->
+  <section class="hero">
+    <div class="hero-content">
+      {{ with .Site.Params.avatar }}
+      <img src="{{ . }}" alt="Avatar" class="hero-avatar">
+      {{ end }}
+      <h1 class="hero-title">{{ .Site.Title }}</h1>
+      {{ with .Site.Params.tagline }}
+      <p class="hero-tagline">
+        <span class="cursor-blink">_</span>{{ . }}
+      </p>
+      {{ end }}
+      <p class="hero-desc">{{ .Site.Params.description }}</p>
+    </div>
+    <div class="hero-bg"></div>
+  </section>
+
+  <!-- 最新文章 -->
+  <section class="recent-posts">
+    <h2 class="section-title">
+      <span class="section-icon">▸</span> 最新动态
+    </h2>
+    <div class="post-list">
+      {{ $posts := where .Site.RegularPages "Type" "in" (slice "posts" "projects" "notes") | first 6 }}
+      {{ range $posts.ByDate.Reverse }}
+      <article class="post-card">
+        <div class="post-card-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="post-type {{ .Type }}">{{ index (dict "posts" "文章" "projects" "项目" "notes" "杂谈" "gallery" "图集") .Type }}</span>
+        </div>
+        <h2 class="post-card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+        <p class="post-card-summary">{{ .Summary | plainify | truncate 160 }}</p>
+        <div class="post-card-footer">
+          {{ range first 3 .Params.tags }}
+          <a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag-badge">{{ . }}</a>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}

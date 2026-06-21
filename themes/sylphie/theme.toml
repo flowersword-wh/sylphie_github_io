@@ -1,0 +1,7 @@
+[theme]
+  name = "Sylphie"
+  description = "现代科技风个人博客主题，支持暗黑模式、搜索、中英文"
+  author = "Sylphie"
+  license = "MIT"
+  minHugoVersion = "0.100.0"
+  features = ["dark-mode", "search", "rss", "mobile-responsive"]

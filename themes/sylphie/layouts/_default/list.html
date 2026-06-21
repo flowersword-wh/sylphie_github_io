@@ -1,0 +1,68 @@
+{{ define "main" }}
+<div class="list-page">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}
+    <p class="page-desc">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  <!-- 子分类筛选 -->
+  {{ $pages := .Pages }}
+  {{ if .IsHome }}
+    {{ $pages = where .Site.RegularPages "Type" "in" (slice "posts" "projects" "notes" "gallery") }}
+  {{ end }}
+
+  <!-- 图片墙特殊布局 -->
+  {{ if eq .Type "gallery" }}
+  <div class="gallery-grid">
+    {{ range $pages.ByDate.Reverse }}
+    <a href="{{ .RelPermalink }}" class="gallery-card">
+      {{ with .Resources.GetMatch "cover*" }}
+        {{ $thumb := .Fill "400x400 q85" }}
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $.Title }}" loading="lazy">
+      {{ else }}
+        {{ with .Params.cover }}
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
+        {{ else }}
+        <div class="gallery-placeholder">
+          <span>📷</span>
+        </div>
+        {{ end }}
+      {{ end }}
+      <div class="gallery-info">
+        <h3>{{ .Title }}</h3>
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+  {{ else }}
+  <!-- 文章列表布局 -->
+  <div class="post-list">
+    {{ range $pages.ByDate.Reverse }}
+    <article class="post-card">
+      <div class="post-card-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ with .Params.category }}
+        <span class="post-category">{{ . }}</span>
+        {{ end }}
+      </div>
+      <h2 class="post-card-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      <p class="post-card-summary">{{ .Summary | plainify | truncate 160 }}</p>
+      <div class="post-card-footer">
+        {{ range .Params.tags }}
+        <a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag-badge">{{ . }}</a>
+        {{ end }}
+        {{ if .Site.Params.showReadingTime }}
+        <span class="reading-time">{{ .ReadingTime }} 分钟阅读</span>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

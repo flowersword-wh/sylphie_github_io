@@ -1,0 +1,39 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ .Site.BaseURL }}" class="logo">
+      <span class="logo-bracket">&lt;</span>
+      <span class="logo-text">{{ .Site.Title }}</span>
+      <span class="logo-bracket">/&gt;</span>
+    </a>
+    <button class="mobile-menu-btn" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav">
+      <ul>
+        {{ range .Site.Menus.main }}
+        <li><a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}class="active"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+      <div class="header-actions">
+        <button class="theme-toggle" aria-label="切换暗黑模式" title="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        {{ if .Site.Params.enableSearch }}
+        <button class="search-toggle" aria-label="搜索" title="搜索">
+          <span class="search-icon">🔍</span>
+        </button>
+        {{ end }}
+      </div>
+    </nav>
+  </div>
+  {{ if .Site.Params.enableSearch }}
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-modal">
+      <input type="text" id="searchInput" placeholder="输入关键词搜索…" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+      <button class="search-close" aria-label="关闭搜索">✕</button>
+    </div>
+  </div>
+  {{ end }}
+</header>

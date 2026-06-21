@@ -1,0 +1,104 @@
+# ============================================================
+# Sylphie - 个人博客配置
+# ============================================================
+baseURL = "https://flowersword-wh.github.io/sylphie_github_io/"
+languageCode = "zh-CN"
+title = "Sylphie"
+theme = "sylphie"
+enableEmoji = true
+enableRobotsTXT = true
+
+# 文章路径格式：/posts/2024/hello-world/
+[permalinks]
+  posts = "/posts/:year/:slugorfilename/"
+  projects = "/projects/:slugorfilename/"
+  notes = "/notes/:slugorfilename/"
+  gallery = "/gallery/:slugorfilename/"
+
+# ============================================================
+# 分类 & 标签
+# ============================================================
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# ============================================================
+# 菜单导航
+# ============================================================
+[[menus.main]]
+  name = "首页"
+  url = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "项目记录"
+  url = "/projects/"
+  weight = 2
+
+[[menus.main]]
+  name = "说说杂谈"
+  url = "/notes/"
+  weight = 3
+
+[[menus.main]]
+  name = "图片墙"
+  url = "/gallery/"
+  weight = 4
+
+[[menus.main]]
+  name = "关于"
+  url = "/about/"
+  weight = 5
+
+# ============================================================
+# 构建参数
+# ============================================================
+[params]
+  author = "Sylphie"
+  description = "记录项目、分享思考、收集影像"
+  # 主题色：科技蓝
+  accentColor = "#00d4aa"
+  # 头像（放在 static/images/avatar.png）
+  avatar = "/images/avatar.svg"
+  # 首页标语
+  tagline = "代码、思考与光影"
+  # 每页文章数
+  postsPerPage = 8
+  # 显示阅读时间
+  showReadingTime = true
+  # 代码高亮样式
+  highlightTheme = "dracula"
+  # 启用搜索
+  enableSearch = true
+  # 启用暗黑模式（默认暗黑）
+  defaultDarkMode = true
+  # 页脚显示年份
+  showCopyright = true
+  # 社交链接（可选）
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/你的用户名"
+    icon = "github"
+
+# ============================================================
+# 代码高亮
+# ============================================================
+[markup]
+  [markup.highlight]
+    style = "dracula"
+    noClasses = false
+    tabWidth = 2
+
+# ============================================================
+# 输出格式
+# ============================================================
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]
+
+# 搜索用的 JSON 索引
+[outputFormats.JSON]
+  mediaType = "application/json"
+  baseName = "search"
+  isPlainText = true
