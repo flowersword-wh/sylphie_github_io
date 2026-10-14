@@ -2,6 +2,7 @@
 /public/
 /resources/
 .hugo_build.lock
+/data/github/the_drift.json
 
 # 系统文件
 .DS_Store

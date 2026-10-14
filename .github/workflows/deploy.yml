@@ -36,6 +36,33 @@ jobs:
           hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
+      - name: Fetch featured repository metadata
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            try {
+              const response = await fetch('https://api.github.com/repos/flowersword-wh/The-Drift.Jaeger-tech', {
+                headers: { Accept: 'application/vnd.github+json' },
+                signal: AbortSignal.timeout(10_000),
+              });
+              if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+              const repo = await response.json();
+              if (typeof repo.name !== 'string' || !repo.name.trim() ||
+                  typeof repo.html_url !== 'string' || !repo.html_url.trim()) {
+                throw new Error('GitHub API response is missing required fields');
+              }
+              fs.mkdirSync('data/github', { recursive: true });
+              fs.writeFileSync('data/github/the_drift.json', JSON.stringify({
+                name: repo.name,
+                description: typeof repo.description === 'string' ? repo.description : '',
+                language: typeof repo.language === 'string' ? repo.language : '',
+                html_url: repo.html_url,
+              }));
+            } catch (error) {
+              core.warning(`Could not fetch featured repository metadata: ${error.message}`);
+            }
+
       - name: Build
         run: hugo --minify
 
