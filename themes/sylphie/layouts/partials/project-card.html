@@ -1,0 +1,25 @@
+{{ $page := .page }}
+{{ $metadata := false }}
+{{ if eq (index $page.Params "reponame") "The-Drift.Jaeger-tech" }}
+  {{ $metadata = $page.Site.Data.github.the_drift }}
+{{ end }}
+{{ $name := default $page.Title (index $page.Params "reponame") }}
+{{ $description := index $page.Params "fallbackdescription" }}
+{{ $language := index $page.Params "fallbacklanguage" }}
+{{ $url := index $page.Params "repourl" }}
+{{ with $metadata }}
+  {{ with .name }}{{ $name = . }}{{ end }}
+  {{ with .description }}{{ $description = . }}{{ end }}
+  {{ with .language }}{{ $language = . }}{{ end }}
+  {{ with .html_url }}{{ $url = . }}{{ end }}
+{{ end }}
+<article class="post-card project-card">
+  {{ if eq .heading 2 }}<h2 class="post-card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+  {{ else }}<h3 class="post-card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>{{ end }}
+  <p class="project-repo-name">{{ $name }}</p>
+  {{ with $description }}<p class="post-card-summary">{{ . }}</p>{{ end }}
+  {{ with $language }}<p class="project-language">{{ . }}</p>{{ end }}
+  {{ with $url }}{{ if hasPrefix . "https://github.com/" }}
+  <a class="project-repo-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库</a>
+  {{ end }}{{ end }}
+</article>

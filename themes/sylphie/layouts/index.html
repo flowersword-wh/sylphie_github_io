@@ -1,47 +1,46 @@
 {{ define "main" }}
 <div class="home-page">
-  <!-- 英雄区域 -->
   <section class="hero">
     <div class="hero-content">
-      {{ with .Site.Params.avatar }}
-      <img src="{{ . }}" alt="Avatar" class="hero-avatar">
-      {{ end }}
+      {{ with .Site.Params.avatar }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Rimeverie" class="hero-avatar">{{ end }}
       <h1 class="hero-title">{{ .Site.Title }}</h1>
-      {{ with .Site.Params.tagline }}
-      <p class="hero-tagline">
-        <span class="cursor-blink">_</span>{{ . }}
-      </p>
-      {{ end }}
+      <p class="hero-tagline">{{ .Site.Params.tagline }}</p>
       <p class="hero-desc">{{ .Site.Params.description }}</p>
     </div>
     <div class="hero-bg"></div>
   </section>
-
-  <!-- 最新文章 -->
-  <section class="recent-posts">
-    <h2 class="section-title">
-      <span class="section-icon">▸</span> 最新动态
-    </h2>
-    <div class="post-list">
-      {{ $posts := where .Site.RegularPages "Type" "in" (slice "posts" "projects" "notes") | first 6 }}
-      {{ range $posts.ByDate.Reverse }}
-      <article class="post-card">
-        <div class="post-card-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-          <span class="post-type {{ .Type }}">{{ index (dict "posts" "文章" "projects" "项目" "notes" "杂谈" "gallery" "图集") .Type }}</span>
-        </div>
-        <h2 class="post-card-title">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h2>
-        <p class="post-card-summary">{{ .Summary | plainify | truncate 160 }}</p>
-        <div class="post-card-footer">
-          {{ range first 3 .Params.tags }}
-          <a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag-badge">{{ . }}</a>
-          {{ end }}
-        </div>
-      </article>
-      {{ end }}
-    </div>
+  <section class="featured-project">
+    <h2 class="section-title">精选项目</h2>
+    {{ with first 1 (where (where .Site.RegularPages "Type" "projects") "Params.featured" true) }}
+      {{ range . }}{{ partial "project-card.html" (dict "page" . "heading" 3) }}{{ end }}
+    {{ else }}<p>项目整理中，欢迎稍后再来。</p>{{ end }}
+    <a href="{{ "projects/" | relURL }}">查看项目</a>
   </section>
+  <section class="learning-log">
+    <h2 class="section-title">学习日志</h2>
+    <div class="post-list">
+      {{ with first 3 ((where .Site.RegularPages "Type" "learning").ByDate.Reverse) }}
+        {{ range . }}
+        <article class="post-card">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <h3 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="post-card-summary">{{ .Summary | plainify | truncate 160 }}</p>
+        </article>
+        {{ end }}
+      {{ else }}<p>学习日志尚未发布。</p>{{ end }}
+    </div>
+    <a href="{{ "learning/" | relURL }}">查看学习日志</a>
+  </section>
+  <section class="essays-entrance">
+    <h2 class="section-title">随笔</h2>
+    {{ if gt (len (where .Site.RegularPages "Type" "notes")) 0 }}
+    <p>一些随笔与思考，欢迎阅读。</p>
+    {{ else }}<p>随笔尚未发布。</p>{{ end }}
+    <a href="{{ "notes/" | relURL }}">查看随笔</a>
+  </section>
+  <nav class="home-entrances" aria-label="更多入口">
+    <a href="{{ "about/" | relURL }}">关于</a>
+    <a href="https://github.com/flowersword-wh" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
 </div>
 {{ end }}

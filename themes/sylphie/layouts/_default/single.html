@@ -3,65 +3,20 @@
   <header class="single-header">
     <div class="single-meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
-      {{ with .Params.category }}
-      <span class="post-category">{{ . }}</span>
-      {{ end }}
-      {{ if .Site.Params.showReadingTime }}
-      <span class="reading-time">{{ .ReadingTime }} 分钟阅读</span>
-      {{ end }}
+      {{ with .Params.category }}<span class="post-category">{{ . }}</span>{{ end }}
+      {{ if .Site.Params.showReadingTime }}<span class="reading-time">{{ .ReadingTime }} 分钟阅读</span>{{ end }}
     </div>
     <h1>{{ .Title }}</h1>
-    {{ with .Params.subtitle }}
-    <p class="single-subtitle">{{ . }}</p>
-    {{ end }}
-    <div class="single-tags">
-      {{ range .Params.tags }}
-      <a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag-badge">{{ . }}</a>
-      {{ end }}
-    </div>
+    {{ with .Params.subtitle }}<p class="single-subtitle">{{ . }}</p>{{ end }}
+    <div class="single-tags">{{ range .Params.tags }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag-badge">{{ . }}</a>{{ end }}</div>
   </header>
-
-  <!-- 图片墙文章：大图展示 -->
-  {{ if eq .Type "gallery" }}
-    {{ with .Resources.GetMatch "cover*" }}
-    <div class="single-cover">
-      <img src="{{ .RelPermalink }}" alt="{{ $.Title }}">
-    </div>
-    {{ end }}
-  {{ end }}
-
-  <div class="single-content">
-    {{ .Content }}
-  </div>
-
-  <!-- 图片墙：图集 -->
-  {{ if and (eq .Type "gallery") (.Resources.ByType "image") }}
-  <div class="image-wall">
-    {{ range .Resources.ByType "image" }}
-      {{ if not (in .Name "cover") }}
-      <div class="image-wall-item">
-        <img src="{{ (.Fit "800x600 q90").RelPermalink }}" alt="{{ .Name }}" loading="lazy">
-      </div>
-      {{ end }}
-    {{ end }}
-  </div>
-  {{ end }}
-
-  <footer class="single-footer">
-    <div class="single-nav">
-      {{ with .PrevInSection }}
-      <a href="{{ .RelPermalink }}" class="prev-post" title="{{ .Title }}">
-        <span class="nav-label">← 上一篇</span>
-        <span class="nav-title">{{ .Title }}</span>
-      </a>
-      {{ end }}
-      {{ with .NextInSection }}
-      <a href="{{ .RelPermalink }}" class="next-post" title="{{ .Title }}">
-        <span class="nav-label">下一篇 →</span>
-        <span class="nav-title">{{ .Title }}</span>
-      </a>
-      {{ end }}
-    </div>
-  </footer>
+  <div class="single-content">{{ .Content }}</div>
+  {{ if eq .Type "projects" }}{{ with index .Params "contribution" }}
+  <section class="project-contribution"><h2>我的贡献</h2><p>{{ . }}</p></section>
+  {{ end }}{{ end }}
+  <footer class="single-footer"><div class="single-nav">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="prev-post">← {{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}" class="next-post">{{ .Title }} →</a>{{ end }}
+  </div></footer>
 </article>
 {{ end }}

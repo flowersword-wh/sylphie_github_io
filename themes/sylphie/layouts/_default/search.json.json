@@ -1,4 +1,4 @@
-[{{- $pages := where .Site.RegularPages "Type" "in" (slice "posts" "projects" "notes" "gallery") -}}
+[{{- $pages := where .Site.RegularPages "Type" "in" (slice "projects" "learning" "notes") -}}
 {{- range $index, $page := $pages -}}
 {{- if $index }},{{ end -}}
 {
