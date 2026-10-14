@@ -13,7 +13,6 @@ enableRobotsTXT = true
   posts = "/posts/:year/:slugorfilename/"
   projects = "/projects/:slugorfilename/"
   notes = "/notes/:slugorfilename/"
-  gallery = "/gallery/:slugorfilename/"
 
 # ============================================================
 # 分类 & 标签
