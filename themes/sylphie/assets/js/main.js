@@ -1,36 +1,9 @@
 /* ============================================================
    Sylphie — 交互脚本
-   主题切换 · 搜索 · 移动端菜单
+   搜索 · 移动端菜单
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
-
-  /* ========== 暗黑模式切换 ========== */
-  const html = document.documentElement;
-  const themeToggle = document.querySelector('.theme-toggle');
-
-  // 读取本地存储的主题偏好
-  (function () {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'light') {
-      html.classList.remove('dark');
-    } else if (saved === 'dark') {
-      html.classList.add('dark');
-    }
-    // 默认 dark（由 CSS 处理）
-  })();
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      } else {
-        html.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    });
-  }
 
   /* ========== 移动端菜单 ========== */
   const menuBtn = document.querySelector('.mobile-menu-btn');
@@ -38,17 +11,20 @@ document.addEventListener('DOMContentLoaded', function () {
   if (menuBtn && navList) {
     menuBtn.addEventListener('click', function () {
       navList.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', navList.classList.contains('open'));
     });
     // 点击链接后关闭菜单
     navList.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         navList.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
     // 点击其他地方关闭菜单
     document.addEventListener('click', function (e) {
       if (!menuBtn.contains(e.target) && !navList.contains(e.target)) {
         navList.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -63,13 +39,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (searchOverlay && searchInput && searchResults) {
 
     let fuseInstance = null;
-    let postsCache = [];
-
+    let searchFailed = false;
+    let focusBeforeSearch = null;
     // 加载搜索索引
-    fetch('/search.json')
+    fetch(searchOverlay.dataset.indexUrl)
       .then(function (res) { return res.json(); })
       .then(function (data) {
-        postsCache = data;
         fuseInstance = new Fuse(data, {
           keys: [
             { name: 'title', weight: 0.4 },
@@ -82,23 +57,37 @@ document.addEventListener('DOMContentLoaded', function () {
           ignoreLocation: true,
           minMatchCharLength: 1
         });
+        renderSearchResults();
       })
       .catch(function () {
-        console.log('搜索索引未加载，可能是本地环境');
+        searchFailed = true;
+        renderSearchResults();
       });
 
     // 打开搜索
     function openSearch() {
+      if (searchOverlay.classList.contains('active')) {
+        searchInput.focus();
+        return;
+      }
+      focusBeforeSearch = document.activeElement;
       searchOverlay.classList.add('active');
       searchResults.innerHTML = '';
-      setTimeout(function () { searchInput.focus(); }, 100);
+      searchInput.focus();
     }
 
     // 关闭搜索
     function closeSearch() {
+      if (!searchOverlay.classList.contains('active')) return;
       searchOverlay.classList.remove('active');
       searchInput.value = '';
       searchResults.innerHTML = '';
+      if (focusBeforeSearch && typeof focusBeforeSearch.focus === 'function') {
+        focusBeforeSearch.focus();
+      } else if (searchToggle) {
+        searchToggle.focus();
+      }
+      focusBeforeSearch = null;
     }
 
     if (searchToggle) {
@@ -114,10 +103,23 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.target === searchOverlay) closeSearch();
     });
 
-    // ESC 关闭
+    // 对话框内循环焦点，关闭时恢复到打开前的元素。
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+        e.preventDefault();
         closeSearch();
+      }
+      if (e.key === 'Tab' && searchOverlay.classList.contains('active')) {
+        var focusable = Array.from(searchOverlay.querySelectorAll('input, button, a[href]'));
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !searchOverlay.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !searchOverlay.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
       // Ctrl/Cmd + K 打开搜索
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -130,14 +132,17 @@ document.addEventListener('DOMContentLoaded', function () {
     var debounceTimer;
     searchInput.addEventListener('input', function () {
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(function () {
+      debounceTimer = setTimeout(renderSearchResults, 200);
+    });
+
+    function renderSearchResults() {
         var query = searchInput.value.trim();
         if (!query) {
           searchResults.innerHTML = '';
           return;
         }
         if (!fuseInstance) {
-          searchResults.innerHTML = '<div class="search-result-none">搜索索引加载中…</div>';
+          searchResults.innerHTML = '<div class="search-result-none">' + (searchFailed ? '搜索暂时不可用，请稍后重试。' : '搜索索引加载中…') + '</div>';
           return;
         }
 
@@ -156,8 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
           html += '</a>';
         });
         searchResults.innerHTML = html;
-      }, 200);
-    });
+    }
 
     function highlight(text, query) {
       if (!text) return '';

@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
   {{ $style := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ $rimeverieStyle := resources.Get "css/rimeverie.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $rimeverieStyle.RelPermalink }}">
   {{ if .Site.Params.enableSearch }}
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
   {{ end }}
