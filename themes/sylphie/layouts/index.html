@@ -2,7 +2,7 @@
 <div class="home-page">
   <section class="hero">
     <div class="hero-content">
-      {{ with .Site.Params.avatar }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="Rimeverie" class="hero-avatar">{{ end }}
+      {{ with .Site.Params.avatar }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Site.Title }}" class="hero-avatar">{{ end }}
       <h1 class="hero-title">{{ .Site.Title }}</h1>
       <p class="hero-tagline">{{ .Site.Params.tagline }}</p>
       <p class="hero-desc">{{ .Site.Params.description }}</p>

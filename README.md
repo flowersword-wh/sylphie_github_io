@@ -1,6 +1,6 @@
-# Rimeverie
+# Aisen
 
-Rimeverie 是公开的个人作品与学习记录站点，使用 Hugo 构建，计划发布至 [GitHub Pages](https://flowersword-wh.github.io/Aisen/)。目前展示一个精选项目，并预留学习日志和公开随笔栏目；没有图片墙或私人日记栏目。
+Aisen 是公开的个人作品与学习记录站点，使用 Hugo 构建，发布于 [GitHub Pages](https://flowersword-wh.github.io/Aisen/)。目前展示一个精选项目，并预留学习日志和公开随笔栏目；没有图片墙或私人日记栏目。
 
 ## 内容放在哪里
 
@@ -64,4 +64,4 @@ hugo server
 
 ## 发布
 
-部署工作流位于 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：推送到 `main` 或手动触发后，GitHub Actions 用 Hugo Extended 0.126.0 构建并部署到 GitHub Pages。计划发布地址是 <https://flowersword-wh.github.io/Aisen/>。提交或推送前请先预览页面，并再次确认公开内容、项目事实与链接。
+部署工作流位于 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：推送到 `main` 或手动触发后，GitHub Actions 用 Hugo Extended 0.126.0 构建并部署到 GitHub Pages。发布地址是 <https://flowersword-wh.github.io/Aisen/>。提交或推送前请先预览页面，并再次确认公开内容、项目事实与链接。

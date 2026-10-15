@@ -1,9 +1,9 @@
 # ============================================================
-# Rimeverie - 个人博客配置
+# Aisen - 个人博客配置
 # ============================================================
 baseURL = "https://flowersword-wh.github.io/Aisen/"
 languageCode = "zh-CN"
-title = "Rimeverie"
+title = "Aisen"
 theme = "sylphie"
 enableEmoji = true
 enableRobotsTXT = true
@@ -58,7 +58,7 @@ enableRobotsTXT = true
 # 构建参数
 # ============================================================
 [params]
-  author = "Rimeverie"
+  author = "Aisen"
   description = "记录项目实践、学习过程与个人随笔"
   # 主题色：科技蓝
   accentColor = "#00d4aa"

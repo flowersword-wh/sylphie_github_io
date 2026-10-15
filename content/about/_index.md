@@ -1,9 +1,9 @@
 ---
 title: "关于"
-description: "Rimeverie 站点介绍"
+description: "Aisen 站点介绍"
 ---
 
-Rimeverie 用于整理项目实践、学习记录与公开随笔。
+Aisen 用于整理项目实践、学习记录与公开随笔。
 
 ### 站点内容
 
